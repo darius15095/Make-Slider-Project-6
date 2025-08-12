@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do-List</title>
+
+    <link rel="stylesheet" href="./assets/css/bootstrap.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+
+    <section>
+        <div class="container">
+            <div class="inside row ">
+                <div class="col-6">
+                    <div class="box d-flex gap-4 my-5 text-center flex-column justify-center align-items-center">
+                        <h1 class="text-center text-white mt-4 title d-flex">To Do list</h1>
+
+                        <div class="d-flex gap-4">
+                            <input type="text" id="task" class="form-control task" placeholder="Enter Your Task Here">
+                            <button type="button" id="add" class="btn btn-danger">ADD</button>
+                        </div>
+
+                        <h3 class="text-center text-white list d-flex">Task List</h3>
+
+                        <div id="taskList" class="w-100 px-4"></div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="./assets/js/jquery.js"></script>
+    <script>
+        
+        $(document).ready(function () {
+            $("#add").on("click", function () {
+                let task = document.getElementById("task").value;
+
+                if (task.trim() === "") {
+                    alert("Please enter a task");
+                    return;
+                }
+
+                let newTask = { task: task };
+
+                toDo.push(newTask);
+                showTasks();
+
+                document.getElementById("task").value = "";
+            });
+        });
+
+        function showTasks() {
+            document.getElementById("taskList").innerHTML = "";
+
+            toDo.forEach((data, index) => {
+                document.getElementById("taskList").innerHTML += `
+                    <div class="d-flex justify-content-between align-items-center border p-2 rounded mb-2">
+                        <span>${data.task}</span>
+                        <button onclick="deleteTask(${index})" class="btn btn-sm btn-danger">Delete</button>
+                    </div>
+                `;
+            });
+        }
+
+        function deleteTask(index) {
+            toDo.splice(index, 1);
+            showTasks();
+        }
+
+        let toDo = [];
+    </script>
+</body>
+
+</html>
